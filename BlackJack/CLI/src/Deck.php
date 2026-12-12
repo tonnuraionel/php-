@@ -7,7 +7,7 @@ class Deck
     private array $cards = [];
 
     // 52枚のカードを生成するクラス
-    public function createCards()
+    public function createCards(): void
     {
         $this->cards = [];
         foreach (['hearts', 'diamonds', 'clubs', 'spades'] as $suit) {
@@ -23,7 +23,7 @@ class Deck
     }
 
     // シャッフルするクラス
-    public function shuffle()
+    public function shuffle(): void
     {
         shuffle($this->cards);
     }
