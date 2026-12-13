@@ -13,9 +13,21 @@ class GameController
     {
         $this->getGame();
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST[self::FORM_KEY])) {
-            $this->processAction($_POST[self::FORM_KEY]);
+        if (isset($_POST[self::FORM_KEY])) {
+            $action = $_POST[self::FORM_KEY];
+        } else {
+            $action = null;
         }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($action) && is_string($action) && $this->receiveDataCheck($action)) {
+            $this->processAction($action);
+        }
+    }
+
+    private function receiveDataCheck(string $input): bool
+    {
+        $checkData = ['start', 'hit', 'stand', 'reset'];
+        return in_array($input, $checkData, true);
     }
 
     private function getGame(): void
@@ -26,7 +38,7 @@ class GameController
         $this->game = $_SESSION[self::SESSION_KEY];
     }
 
-    public function processAction(string $action): void
+    private function processAction(string $action): void
     {
         if ($action === 'start') {
             $this->start();
@@ -35,7 +47,7 @@ class GameController
         } elseif ($action === 'stand') {
             $this->stand();
         }elseif ($action === 'reset') {
-            unset($_SESSION['game']);
+            unset($_SESSION[self::SESSION_KEY]);
             $this->game = new Game();
             $_SESSION[self::SESSION_KEY] = $this->game;
         }
@@ -46,7 +58,6 @@ class GameController
         $viewData = [
             'players' => [],
             'winner' => [],
-            'tie' => count($this->game->getWinner()) > 1,
             'gameStatus' => $this->game->getGameStatus(),
         ];
 
@@ -68,21 +79,21 @@ class GameController
         return $viewData;
     }
 
-    public function start(): void
+    private function start(): void
     {
         if ($this->game->getGameStatus() === GameStatus::STATUS['ready']) {
             $this->game->start();
         }
     }
 
-    public function hit(): void
+    private function hit(): void
     {
         if ($this->game->getGameStatus() === GameStatus::STATUS['player_turn']) {
             $this->game->hit();
         }
     }
 
-    public function stand(): void
+    private function stand(): void
     {
         if ($this->game->getGameStatus() === GameStatus::STATUS['player_turn']) {
             $this->game->stand();
