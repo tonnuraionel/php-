@@ -1,0 +1,218 @@
+
+@charset "UTF-8";
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #176044 0%, #0b3829 55%, #071f18 100%);
+    color: #f8f3df;
+    font-family: "Georgia", "Yu Mincho", serif;
+}
+
+.page {
+    width: min(100% - 32px, 1000px);
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.site-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #d9b968;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+}
+
+.site-header h1 {
+    margin: 0;
+    color: #e8cb7a;
+    font-size: clamp(36px, 7vw, 58px);
+    letter-spacing: 5px;
+    text-shadow: 0 3px 12px #0008;
+}
+
+.subtitle {
+    color: #d4dfd5;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.button {
+    min-width: 105px;
+    padding: 12px 20px;
+    border: 1px solid #d9b968;
+    border-radius: 5px;
+    background: #102d23;
+    color: #f5e8bd;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.button:hover {
+    background: #294b37;
+    transform: translateY(-2px);
+}
+
+.button--start {
+    background: #b18a35;
+    color: #17251b;
+}
+
+.button--start:hover {
+    background: #d0ad5b;
+}
+
+.button--reset {
+    border-color: #a7aaa0;
+    color: #d5d8d0;
+}
+
+.game-table {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.player-panel {
+    min-height: 250px;
+    padding: 25px 15px;
+    border: 1px solid #c5a65d;
+    border-radius: 12px;
+    background: #082d22aa;
+    text-align: center;
+    box-shadow: 0 8px 25px #0003;
+}
+
+.player-panel h2 {
+    margin: 0 0 25px;
+    color: #e8cb7a;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 120px;
+}
+
+.playing-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 110px;
+    border: 1px solid #dedbd0;
+    border-radius: 7px;
+    background: #fffdf5;
+    color: #222;
+    box-shadow: 0 4px 10px #0005;
+}
+
+.card-suit {
+    font-size: 20px;
+}
+
+.card-rank {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.playing-card--back {
+    border: 2px solid #d9b968;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #173c31,
+            #173c31 6px,
+            #245b45 6px,
+            #245b45 12px
+        );
+    color: #e8cb7a;
+}
+
+.playing-card--back span {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.score {
+    margin: 25px 0 0;
+    color: #f0d68c;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.result {
+    margin: 30px auto 0;
+    padding: 20px;
+    max-width: 500px;
+    border: 1px solid #d9b968;
+    border-radius: 10px;
+    background: #102d23;
+    text-align: center;
+    box-shadow: 0 5px 20px #0004;
+}
+
+.result p {
+    margin: 0 0 8px;
+    color: #e8cb7a;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.result span {
+    font-size: 18px;
+}
+
+.site-footer {
+    margin-top: 45px;
+    color: #a7b9aa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 25px 0;
+    }
+
+    .game-table {
+        grid-template-columns: 1fr;
+    }
+
+    .player-panel {
+        min-height: 220px;
+    }
+
+    .button {
+        min-width: 90px;
+        padding: 11px 14px;
+    }
+}
