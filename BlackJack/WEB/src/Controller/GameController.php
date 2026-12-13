@@ -34,6 +34,10 @@ class GameController
             $this->hit();
         } elseif ($action === 'stand') {
             $this->stand();
+        }elseif ($action === 'reset') {
+            unset($_SESSION['game']);
+            $this->game = new Game();
+            $_SESSION[self::SESSION_KEY] = $this->game;
         }
     }
 

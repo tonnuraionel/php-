@@ -2,6 +2,10 @@
 
 require_once __DIR__ . '/Deck.php';
 require_once __DIR__ . '/GameStatus.php';
+require_once __DIR__ . '/Player.php';
+require_once __DIR__ . '/HumanPlayer.php';
+require_once __DIR__ . '/Dealer.php';
+
 
 class Game
 {
