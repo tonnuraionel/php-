@@ -24,18 +24,18 @@ class GameController
         }
     }
 
-    private function receiveDataCheck(string $input): bool
-    {
-        $checkData = ['start', 'hit', 'stand', 'reset'];
-        return in_array($input, $checkData, true);
-    }
-
     private function getGame(): void
     {
         if (!isset($_SESSION[self::SESSION_KEY])) {
             $_SESSION[self::SESSION_KEY] = new Game();
         }
         $this->game = $_SESSION[self::SESSION_KEY];
+    }
+
+    private function receiveDataCheck(string $input): bool
+    {
+        $checkData = ['start', 'hit', 'stand', 'reset'];
+        return in_array($input, $checkData, true);
     }
 
     private function processAction(string $action): void
