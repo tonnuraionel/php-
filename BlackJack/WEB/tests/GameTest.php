@@ -17,9 +17,46 @@ require_once __DIR__. '/../../lib/BlackJack_Web/src/BlackJack/Card.php';
 
 require_once __DIR__. '/../../lib/BlackJack_Web/src/BlackJack/Test_BLACKJACK_Deck.php';
 require_once __DIR__. '/../../lib/BlackJack_Web/src/BlackJack/Test_BUST_Deck.php';
+require_once __DIR__. '/../../lib/BlackJack_Web/src/BlackJack/Test_Dealer_Win.php';
+require_once __DIR__. '/../../lib/BlackJack_Web/src/BlackJack/Test_Dealer_Bust.php';
+require_once __DIR__. '/../../lib/BlackJack_Web/src/BlackJack/Test_Player_Win.php';
+require_once __DIR__. '/../../lib/BlackJack_Web/src/BlackJack/Test_Tie.php';
 
 final class GameTest extends TestCase
 {
+    public function testStand(): void
+    {
+        $game = new Game(new Test_Player_Win());
+        $game->start();
+        $game->hit();
+        $game->stand();
+        assertInstanceOf(HumanPlayer::class ,$game->getWinner()[0]);
+        assertSame(1 ,count($game->getWinner()));
+        assertSame('FINISHED', $game->getGameStatus());
+        $game2 = new Game(new Test_Dealer_Win());
+        $game2->start();
+        $game2->hit();
+        $game2->stand();
+        assertInstanceOf(Dealer::class ,$game2->getWinner()[0]);
+        assertSame(1 ,count($game2->getWinner()));
+        assertSame('FINISHED', $game2->getGameStatus());
+        $game3 = new Game(new Test_Dealer_Bust());
+        $game3->start();
+        $game3->hit();
+        $game3->stand();
+        assertInstanceOf(HumanPlayer::class ,$game3->getWinner()[0]);
+        assertSame(1 ,count($game3->getWinner()));
+        assertSame('FINISHED', $game3->getGameStatus());
+        $game4 = new Game(new Test_Tie());
+        $game4->start();
+        $game4->hit();
+        $game4->stand();
+        assertInstanceOf(HumanPlayer::class ,$game4->getWinner()[0]);
+        assertInstanceOf(Dealer::class ,$game4->getWinner()[1]);
+        assertSame(2 ,count($game4->getWinner()));
+        assertSame('FINISHED', $game4->getGameStatus());
+
+    }
     public function testStart(): void
     {
         $game = new Game();
