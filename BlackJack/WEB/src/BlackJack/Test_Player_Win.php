@@ -15,7 +15,7 @@ class Test_Player_Win extends Deck
     {
         $this->cards = [];
         foreach (['hearts'] as $suit) {
-            foreach (['J', 'K', 'Q', '9', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'] as $rank) {
+            foreach (['J', '5', 'Q', '9', '6', '6', '7', '8', '9', '10', 'J', 'Q', 'K'] as $rank) {
                 $this->cards[] = new Card($suit, $rank);
             }
         }

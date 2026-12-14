@@ -15,7 +15,7 @@ class Test_Tie extends Deck
     {
         $this->cards = [];
         foreach (['hearts'] as $suit) {
-            foreach (['J', 'Q', 'K', '10', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'] as $rank) {
+            foreach (['9', '4', '9', '4', '4', '4', '7', '8', '9', '10', 'J', 'Q', 'K'] as $rank) {
                 $this->cards[] = new Card($suit, $rank);
             }
         }
