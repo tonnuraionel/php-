@@ -25,8 +25,9 @@ class Game
 
         if (is_null($deck)) {
             $this->deck = new Deck();
-        }
+        } else {
             $this->deck = $deck;
+        }
     }
 
     public function start(): void

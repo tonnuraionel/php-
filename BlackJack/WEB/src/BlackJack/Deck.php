@@ -4,7 +4,7 @@ require_once __DIR__ . '/Card.php';
 
 class Deck
 {
-    private array $cards = [];
+    protected array $cards = [];
 
     public function __construct()
     {

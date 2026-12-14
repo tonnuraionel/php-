@@ -5,8 +5,6 @@ require_once __DIR__ . '/Deck.php';
 
 class Test_BUST_Deck extends Deck
 {
-    private array $cards = [];
-
     public function __construct()
     {
         $this->createCards();
