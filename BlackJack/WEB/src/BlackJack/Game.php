@@ -1,5 +1,7 @@
 <?php
 
+use function PHPUnit\Framework\isNull;
+
 require_once __DIR__ . '/Deck.php';
 require_once __DIR__ . '/GameStatus.php';
 require_once __DIR__ . '/Player.php';
@@ -14,13 +16,17 @@ class Game
     private string $gameStatus = '';
     private array $winner = [];
 
-    public function __construct()
+    public function __construct(?Deck $deck = null)
     {
         $this->players[] = new HumanPlayer(new Hand());
         $this->players[] = new Dealer(new Hand());
 
         $this->gameStatus = GameStatus::STATUS['ready'];
-        $this->deck = new Deck();
+
+        if (is_null($deck)) {
+            $this->deck = new Deck();
+        }
+            $this->deck = $deck;
     }
 
     public function start(): void
@@ -39,6 +45,17 @@ class Game
         foreach ($this->players as $player) {
             $this->cardMove($player);
             $this->cardMove($player);
+        }
+    }
+
+    private function cardMove(Player $player): void
+    {
+        $card = $this->deck->drawCard();
+        $player->addCard($card);
+
+        if ($this->deck->outCards()) {
+            $this->deck->createCards();
+            $this->deck->shuffle();
         }
     }
 
@@ -76,17 +93,6 @@ class Game
             } else {
                 $this->players[1]->stand();
             }
-        }
-    }
-
-    private function cardMove(Player $player): void
-    {
-        $card = $this->deck->drawCard();
-        $player->addCard($card);
-
-        if ($this->deck->outCards()) {
-            $this->deck->createCards();
-            $this->deck->shuffle();
         }
     }
 
