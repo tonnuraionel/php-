@@ -3,11 +3,17 @@ require_once __DIR__ . '/../src/login.php';
 
 class loginController
 {
+    private login $login;
+
+    public function __construct()
+    {
+        $this->login = new login();
+    }
+
     public function handleRequest()
     {
         if ($this->inputCheck()) {
-            $login = new login();
-            $login->login();
+            $this->login->login();
         } else {
             return;
         }
@@ -20,6 +26,6 @@ class loginController
 
     public function viewErrors(): array
     {
-        return new login()->getError();
+        return $this->login->getError();
     }
 }

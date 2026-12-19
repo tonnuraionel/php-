@@ -14,11 +14,8 @@ class Errors
     {
         $error = [];
 
-        if ($tablePass === null) {
-            $error[] = 'IDが間違っています。';
-        }
         if ($tablePass !== $inputPass) {
-            $error[] = 'パスワードが間違っています。';
+            $error[] = 'IDまたはパスワードが間違っています。';
         }
 
         return $error;
