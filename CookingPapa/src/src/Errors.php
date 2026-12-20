@@ -6,6 +6,17 @@ class Errors
     {
         $error = [];
 
+        // ユーザIDの場合
+        if (strlen($user) > 20 && strlen($user) < 1) {
+            $error[] = 'ユーザIDは1文字以上20文字以内で入力してください';
+        }
+        // パスワードの場合
+        if (strlen($user) > 255 && strlen($user) < 1) {
+            $error[] = 'パスワードは1文字以上255文字以内で入力してください';
+        }
+        if ($pass !== $re_pass) {
+            $error[] = 'パスワードが一致しません。';
+        }
 
         return $error;
     }

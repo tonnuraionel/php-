@@ -8,7 +8,9 @@
 </head>
 
 <body>
-  <?php echo count($viewsError) ?>
+  <?php foreach ($viewsError as $error) : ?>
+    <p><?php echo $error; ?></p>
+  <?php endforeach; ?>
 
   <form action="../public/index2.php" method="post">
     <div>

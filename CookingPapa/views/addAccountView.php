@@ -8,6 +8,8 @@
 </head>
 
 <body>
+  <?php echo count($viewsErrors); ?>
+
   <form action="../public/index.php" method="post">
     <div>
       <label for="user_id">ユーザID</label>

@@ -5,7 +5,7 @@ require_once __DIR__ . '/Errors.php';
 class addAccount
 {
     private mysqli $link;
-    private array $error;
+    private array $errors = [];
 
     public function __construct()
     {
@@ -20,8 +20,8 @@ class addAccount
         $re_pass = $_POST['password2'];
 
         $error = new Errors();
-        $this->error = $error->addAccountError($user, $pass, $re_pass);
-        if (count($this->error) === 0) {
+        $this->errors = $error->addAccountError($user, $pass, $re_pass);
+        if (count($this->errors) === 0) {
             $this->executeSql($user, $pass);
         }
     }
@@ -49,5 +49,10 @@ HIA;
             echo 'error::'. mysqli_error($this->link);
         }
         echo '登録完了';
+    }
+
+    public function getErrors(): array
+    {
+        return $this->errors;
     }
 }

@@ -7,7 +7,7 @@ $controller = new addAccountController();
 $controller->handleRequest();
 
 // VIEW送信用
-$viewsError = $controller->viewErrors();
+$viewsErrors = $controller->viewErrors();
 
 
 include __DIR__ . '/../views/addAccountView.php';

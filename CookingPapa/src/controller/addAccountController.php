@@ -4,12 +4,17 @@ require_once __DIR__ . '/../src/addAccount.php';
 
 class addAccountController
 {
+    private addAccount $account;
+
+    public function __construct()
+    {
+        $this->account = new addAccount();
+    }
+
     public function handleRequest()
     {
-        // 確認用
         if ($this->inputCheck()) {
-            $account = new addAccount();
-            $account->addAccount();
+            $this->account->addAccount();
         } else {
             return;
         }
@@ -23,6 +28,6 @@ class addAccountController
 
     public function viewErrors(): array
     {
-        return [];
+        return $this->account->getErrors();
     }
 }
