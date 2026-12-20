@@ -30,7 +30,7 @@ class login
         $result = mysqli_query($this->link, $sql);
         $pass = mysqli_fetch_assoc($result);
 
-        if (is_null($pass['password'])) {
+        if (is_null($pass)) {
             return null;
         }
         return $pass['password'];
