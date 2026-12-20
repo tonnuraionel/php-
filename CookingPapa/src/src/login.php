@@ -21,7 +21,7 @@ class login
         $tablePass = $this->executeSql($user);
 
         $error = new Errors();
-        $this->error[] = $error->loginError($this->pass, $tablePass);
+        $this->error = $error->loginError($this->pass, $tablePass);
     }
 
     private function executeSql(string $user): ?string
