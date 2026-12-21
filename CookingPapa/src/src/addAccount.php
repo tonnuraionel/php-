@@ -30,6 +30,7 @@ class addAccount
     private function executeSql(string $user, string $pass)
     {
         $getDate = date("Y/m/d H:i:s");
+
         $sql = <<<HIA
         insert into Users(
             login_id,
@@ -37,19 +38,23 @@ class addAccount
             role,
             updated_at
         ) values (
-            "{$user}",
-            "{$pass}",
+            ?,
+            ?,
             1,
-            "{$getDate}"
+            ?
         )
 HIA;
-        $result = mysqli_query($this->link, $sql);
+        $prepare = mysqli_prepare($this->link, $sql);
 
-        if (!$result) {
-            // 要検討：だめだった時の処理をチャッピーと相談して決めたい。テーブル設定はあらかじめ決めるから考慮は不要？
-            echo 'error::'. mysqli_error($this->link);
+        if (mysqli_stmt_bind_param($prepare, 'sss', $user, $pass, $getDate)) {
+            $result = mysqli_stmt_execute($prepare);
+
+            if (!$result) {
+                // 要検討：だめだった時の処理をチャッピーと相談して決めたい。テーブル設定はあらかじめ決めるから考慮は不要？
+                echo 'error::'. mysqli_error($this->link);
+            }
+                echo '登録完了';
         }
-        echo '登録完了';
     }
 
     public function getErrors(): array

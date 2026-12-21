@@ -26,14 +26,23 @@ class login
 
     private function executeSql(string $user): ?string
     {
-        $sql = "select password from Users where login_id = '{$user}'";
-        $result = mysqli_query($this->link, $sql);
-        $pass = mysqli_fetch_assoc($result);
+        // $sql = "select password from Users where login_id = '{$user}'";
+        $sql = "select password from Users where login_id = ?";
+        $prepare = mysqli_prepare($this->link, $sql);
 
-        if (is_null($pass)) {
-            return null;
+        if (mysqli_stmt_bind_param($prepare, 's', $user)) {
+            mysqli_stmt_execute($prepare);
+            $result = mysqli_stmt_get_result($prepare);
+
+            $pass = mysqli_fetch_assoc($result);
+
+            if (is_null($pass)) {
+                return null;
+            }
+                return $pass['password'];
+        } else {
+                return null;
         }
-        return $pass['password'];
     }
 
     public function getError(): array
