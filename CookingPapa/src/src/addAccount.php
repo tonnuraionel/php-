@@ -22,6 +22,7 @@ class addAccount
         $error = new Errors();
         $this->errors = $error->addAccountError($user, $pass, $re_pass);
         if (count($this->errors) === 0) {
+            $pass = password_hash($pass, PASSWORD_DEFAULT);
             $this->executeSql($user, $pass);
         }
     }

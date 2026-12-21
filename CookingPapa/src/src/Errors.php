@@ -25,7 +25,9 @@ class Errors
     {
         $error = [];
 
-        if ($tablePass !== $inputPass) {
+        if ($tablePass === null) {
+            $error[] = 'IDまたはパスワードが間違っています。';
+        } elseif (!password_verify($inputPass, $tablePass)) {
             $error[] = 'IDまたはパスワードが間違っています。';
         }
 
