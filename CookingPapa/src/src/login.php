@@ -18,30 +18,52 @@ class login
     {
         $user = $_POST['user_id'];
         $this->pass = $_POST['password'];
-        $tablePass = $this->executeSql($user);
 
-        $error = new Errors();
-        $this->error = $error->loginError($this->pass, $tablePass);
+        try{
+            $tablePass = $this->executeSql($user);
+            $error = new Errors();
+            $this->error = $error->loginError($this->pass, $tablePass);
+        } catch (RuntimeException $e) {
+            $this->error[] = $e->getMessage();
+        }
     }
 
     private function executeSql(string $user): ?string
     {
-        // $sql = "select password from Users where login_id = '{$user}'";
-        $sql = "select password from Users where login_id = ?";
-        $prepare = mysqli_prepare($this->link, $sql);
+        $prepare = false;
+        try {
+            // $sql = "select password from Users where login_id = '{$user}'";
+            $sql = "select password from Users where login_id = ?";
 
-        if (mysqli_stmt_bind_param($prepare, 's', $user)) {
-            mysqli_stmt_execute($prepare);
-            $result = mysqli_stmt_get_result($prepare);
-
-            $pass = mysqli_fetch_assoc($result);
-
-            if (is_null($pass)) {
-                return null;
+            $prepare = mysqli_prepare($this->link, $sql);
+            if (!$prepare) {
+                    throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
-                return $pass['password'];
-        } else {
-                return null;
+
+            if (mysqli_stmt_bind_param($prepare, 's', $user)) {
+
+                if (!mysqli_stmt_execute($prepare)) {
+                    throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+                }
+
+                $result = mysqli_stmt_get_result($prepare);
+                if (!$result) {
+                    throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+                }
+
+                $pass = mysqli_fetch_assoc($result);
+
+                if (is_null($pass)) {
+                    return null;
+                }
+                    return $pass['password'];
+            } else {
+                    throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+            }
+        } finally {
+            if ($prepare !== false) {
+                $prepare->close();
+            }
         }
     }
 
