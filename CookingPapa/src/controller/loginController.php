@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/login.php';
 class loginController
 {
     private login $login;
+    private bool $loginExecute = false;
 
     public function __construct()
     {
@@ -14,6 +15,7 @@ class loginController
     {
         if ($this->inputCheck()) {
             $this->login->login();
+            $this->loginExecute = true;
         } else {
             return;
         }
@@ -27,5 +29,10 @@ class loginController
     public function viewErrors(): array
     {
         return $this->login->getError();
+    }
+
+    public function getLoginExecute(): bool
+    {
+        return $this->loginExecute;
     }
 }
