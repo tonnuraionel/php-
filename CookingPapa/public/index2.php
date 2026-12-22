@@ -9,6 +9,7 @@ $viewsError = $login->viewErrors();
 
 if (count($viewsError) === 0 && $_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: /lib/CookingPapa/views/Main.php');
+    exit;
 } else {
     include __DIR__ . '/../views/loginView.php';
 }
