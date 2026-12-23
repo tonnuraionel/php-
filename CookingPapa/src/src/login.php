@@ -16,14 +16,26 @@ class login
 
     public function login(): void
     {
-        $user = $_POST['user_id'];
-        $this->pass = $_POST['password'];
+        try {
+            if (!isset($_POST['user_id']) || !isset($_POST['password'])) {
+                throw new InvalidArgumentException('データを入力していません。');
+            }
 
-        try{
-            $tablePass = $this->executeSql($user);
-            $error = new Errors();
-            $this->error = $error->loginError($this->pass, $tablePass);
-        } catch (RuntimeException $e) {
+            $user = $_POST['user_id'];
+            $this->pass = $_POST['password'];
+
+            if (!is_string($user) || !is_string($this->pass)) {
+                throw new InvalidArgumentException('入力値が正しくありません。');
+            }
+
+            try{
+                $tablePass = $this->executeSql($user);
+                $error = new Errors();
+                $this->error = $error->loginError($this->pass, $tablePass);
+            } catch (RuntimeException $e) {
+                $this->error[] = $e->getMessage();
+            }
+        } catch (InvalidArgumentException $e) {
             $this->error[] = $e->getMessage();
         }
     }
