@@ -23,37 +23,50 @@ class addAccount
         $this->errors = $error->addAccountError($user, $pass, $re_pass);
         if (count($this->errors) === 0) {
             $pass = password_hash($pass, PASSWORD_DEFAULT);
-            $this->executeSql($user, $pass);
+            try {
+                $this->executeSql($user, $pass);
+            } catch (RuntimeException $e) {
+                $this->errors[] = $e->getMessage();
+            }
         }
     }
 
     private function executeSql(string $user, string $pass)
     {
-        $getDate = date("Y/m/d H:i:s");
+        $prepare = false;
+        try {
+            $getDate = date('Y-m-d H:i:s');
 
-        $sql = <<<HIA
-        insert into Users(
-            login_id,
-            password,
-            role,
-            updated_at
-        ) values (
-            ?,
-            ?,
-            1,
-            ?
-        )
+            $sql = <<<HIA
+            insert into Users(
+                login_id,
+                password,
+                role,
+                updated_at
+            ) values (
+                ?,
+                ?,
+                'user',
+                ?
+            )
 HIA;
-        $prepare = mysqli_prepare($this->link, $sql);
-
-        if (mysqli_stmt_bind_param($prepare, 'sss', $user, $pass, $getDate)) {
-            $result = mysqli_stmt_execute($prepare);
-
-            if (!$result) {
-                // 要検討：だめだった時の処理をチャッピーと相談して決めたい。テーブル設定はあらかじめ決めるから考慮は不要？
-                echo 'error::'. mysqli_error($this->link);
+            $prepare = mysqli_prepare($this->link, $sql);
+            if (!$prepare) {
+                throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
-                echo '登録完了';
+
+            if (mysqli_stmt_bind_param($prepare, 'sss', $user, $pass, $getDate)) {
+                $result = mysqli_stmt_execute($prepare);
+
+                if (!$result) {
+                    throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+                }
+                    echo '登録完了';
+            } else {
+                throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+            }
+        } finally {
+            $prepare->close();
         }
     }
 
