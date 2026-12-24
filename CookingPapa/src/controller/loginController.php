@@ -1,21 +1,21 @@
 <?php
-require_once __DIR__ . '/../src/login.php';
+require_once __DIR__ . '/../src/loginService.php';
 
 class loginController
 {
-    private login $login;
-    private bool $loginExecute = false;
+    private loginService $loginService;
+    private bool $loginServiceExecute = false;
 
     public function __construct()
     {
-        $this->login = new login();
+        $this->loginService = new loginService();
     }
 
     public function handleRequest()
     {
         if ($this->inputCheck()) {
-            $this->login->login();
-            $this->loginExecute = true;
+            $this->loginService->executeJudge();
+            $this->loginServiceExecute = true;
         } else {
             return;
         }
@@ -28,11 +28,11 @@ class loginController
 
     public function viewErrors(): array
     {
-        return $this->login->getError();
+        return $this->loginService->getError();
     }
 
     public function getLoginExecute(): bool
     {
-        return $this->loginExecute;
+        return $this->loginServiceExecute;
     }
 }
