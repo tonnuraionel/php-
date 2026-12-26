@@ -26,7 +26,7 @@ class loginController
 
     private function inputCheck(): bool
     {
-        return isset($_POST['user_id']) && isset($_POST['password']) && $_SERVER['REQUEST_METHOD'] === 'POST';
+        return isset($_POST['user_id']) && isset($_POST['password']) && $_SERVER['REQUEST_METHOD'] === 'POST' && is_string($_POST['user_id']) && is_string($_POST['password']);
     }
 
     public function viewErrors(): array
