@@ -25,3 +25,4 @@
   </form>
   <a href="/lib/CookingPapa/public/index.php">新規登録</a>
 </body>
+</html>

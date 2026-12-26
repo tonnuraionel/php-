@@ -29,3 +29,4 @@
   </form>
   <a href="/lib/CookingPapa/public/index2.php">ログイン</a>
 </body>
+</html>

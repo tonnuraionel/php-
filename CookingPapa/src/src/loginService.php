@@ -17,14 +17,6 @@ class loginService
     public function executeJudge(string $user, string $pass): void
     {
         try {
-            if (!isset($_POST['user_id']) || !isset($_POST['password'])) {
-                throw new InvalidArgumentException('データを入力していません。');
-            }
-
-            if (!is_string($user) || !is_string($pass)) {
-                throw new InvalidArgumentException('入力値が正しくありません。');
-            }
-
             try{
                 $repository = new usersRepository($this->link);
                 $tablePass = $repository->executeLogin($user);
