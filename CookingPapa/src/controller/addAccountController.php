@@ -1,20 +1,24 @@
 <?php
 
-require_once __DIR__ . '/../src/addAccount.php';
+require_once __DIR__ . '/../src/addAccountService.php';
 
 class addAccountController
 {
-    private addAccount $account;
+    private addAccountService $account;
 
     public function __construct()
     {
-        $this->account = new addAccount();
+        $this->account = new addAccountService();
     }
 
     public function handleRequest()
     {
         if ($this->inputCheck()) {
-            $this->account->addAccount();
+            $user = $_POST['user_id'];
+            $pass = $_POST['password1'];
+            $re_pass = $_POST['password2'];
+
+            $this->account->addAccount($user, $pass, $re_pass);
         } else {
             return;
         }

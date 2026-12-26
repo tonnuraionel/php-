@@ -14,15 +14,12 @@ class loginService
         $this->link = $connect->connectTable();
     }
 
-    public function executeJudge(): void
+    public function executeJudge(string $user, string $pass): void
     {
         try {
             if (!isset($_POST['user_id']) || !isset($_POST['password'])) {
                 throw new InvalidArgumentException('データを入力していません。');
             }
-
-            $user = $_POST['user_id'];
-            $pass = $_POST['password'];
 
             if (!is_string($user) || !is_string($pass)) {
                 throw new InvalidArgumentException('入力値が正しくありません。');
@@ -30,7 +27,7 @@ class loginService
 
             try{
                 $repository = new usersRepository($this->link);
-                $tablePass = $repository->executeSql($user);
+                $tablePass = $repository->executeLogin($user);
                 $error = new Errors();
                 $this->error = $error->loginError($pass, $tablePass);
             } catch (RuntimeException $e) {

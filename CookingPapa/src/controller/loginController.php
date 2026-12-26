@@ -14,7 +14,10 @@ class loginController
     public function handleRequest()
     {
         if ($this->inputCheck()) {
-            $this->loginService->executeJudge();
+            $user = $_POST['user_id'];
+            $pass = $_POST['password'];
+
+            $this->loginService->executeJudge($user, $pass);
             $this->loginServiceExecute = true;
         } else {
             return;
