@@ -13,6 +13,8 @@ class UsersRepository
     {
         $prepare = false;
         try {
+            $this->link->begin_transaction();
+
             // $sql = "select password from Users where login_id = '{$user}'";
             $sql = "select password from Users where login_id = ?";
 
