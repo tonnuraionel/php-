@@ -13,7 +13,7 @@ class recipeService
         $this->link = $connect->connectTable();
     }
 
-    public function executeJudge(string $name, ?float $calorie, ?float $protein, ?float $fat, ?float $time, string $memo, array $material, array $procedure): void
+    public function executeJudge(string $name, ?float $calorie, ?float $protein, ?float $fat, ?int $time, string $memo, array $material, array $procedure): void
     {
         $errors = new recipeErrors();
         $recipeError = $errors->recipeError($name);
@@ -29,11 +29,12 @@ class recipeService
                 $this->link->commit();
             } catch (Throwable $e) {
                 $this->link->rollback();
+                $this->errors[] = $e->getMessage();
             }
         }
     }
 
-    private function recipeRepository(string $name, float $calorie, float $protein, float $fat, int $time, string $memo): int
+    private function recipeRepository(string $name, ?float $calorie, ?float $protein, ?float $fat, ?int $time, string $memo): int
     {
         $sql =<<<Hia
         insert into Recipes (
