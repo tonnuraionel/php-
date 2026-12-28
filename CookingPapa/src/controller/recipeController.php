@@ -34,7 +34,7 @@ class recipeController
     private function inputCheck(): bool
     {
         return $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['recipes']['name'])
-        && is_string($_POST['recipes']['name']) && !empty($_POST['material'][0]) && !empty($_POST['procedure'][0])
+        && is_string($_POST['recipes']['name']) && !empty($_POST['material']) && !empty($_POST['procedure'])
         && is_array($_POST['material']) && is_array($_POST['procedure']);
     }
 
