@@ -22,13 +22,17 @@ class recipeService
         $this->errors = array_merge($recipeError, $materialError, $procedureError);
         if (count($this->errors) === 0) {
             try {
-                $this->link->begin_transaction();
-                $recipeId = $this->recipeRepository($name, $calorie, $protein, $fat, $time, $memo);
-                $this->materialRepository($material, $recipeId);
-                $this->procedureRepository($procedure, $recipeId);
-                $this->link->commit();
-            } catch (Throwable $e) {
-                $this->link->rollback();
+                try {
+                    $this->link->begin_transaction();
+                    $recipeId = $this->recipeRepository($name, $calorie, $protein, $fat, $time, $memo);
+                    $this->materialRepository($material, $recipeId);
+                    $this->procedureRepository($procedure, $recipeId);
+                    $this->link->commit();
+                } catch (Throwable $e) {
+                    $this->link->rollback();
+                    $this->errors[] = $e->getMessage();
+                }
+            } catch (RuntimeException $e) {
                 $this->errors[] = $e->getMessage();
             }
         }
@@ -47,18 +51,29 @@ class recipeService
             memo
         ) values (
             2222,
-            '{$name}',
-            '{$calorie}',
-            '{$protein}',
-            '{$fat}',
-            '{$time}',
-            '{$memo}'
+            ?,
+            ?,
+            ?,
+            ?,
+            ?,
+            ?
         )
 Hia;
-
-        mysqli_query($this->link, $sql);
+        $prepare = mysqli_prepare($this->link, $sql);
+        if (!$prepare) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
+        $resultsParam = mysqli_stmt_bind_param($prepare, 'sdddis', $name, $calorie, $protein, $fat, $time, $memo);
+        if (!$resultsParam) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
+        $resultsExecute = mysqli_stmt_execute($prepare);
+        if (!$resultsExecute) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
         return mysqli_insert_id($this->link);
     }
+
     private function materialRepository(array $material, int $recipeId): void
     {
         $sql =<<<Hia
@@ -68,12 +83,22 @@ Hia;
             material_name
         ) values (
             2222,
-            '{$recipeId}',
-            '{$material[0]}'
+            ?,
+            ?
         )
 Hia;
-
-        mysqli_query($this->link, $sql);
+        $prepare = mysqli_prepare($this->link, $sql);
+        if (!$prepare) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
+        $resultsParam = mysqli_stmt_bind_param($prepare, 'is', $recipeId, $material[0]);
+        if (!$resultsParam) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
+        $resultsExecute = mysqli_stmt_execute($prepare);
+        if (!$resultsExecute) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
     }
     private function procedureRepository(array $procedure, int $recipeId): void
     {
@@ -84,12 +109,22 @@ Hia;
             procedure_recipe
         ) values (
             2222,
-            '{$recipeId}',
-            '{$procedure[0]}'
+            ?,
+            ?
         )
 Hia;
-
-        mysqli_query($this->link, $sql);
+        $prepare = mysqli_prepare($this->link, $sql);
+        if (!$prepare) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
+        $resultsParam = mysqli_stmt_bind_param($prepare, 'is', $recipeId, $procedure[0]);
+        if (!$resultsParam) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
+        $resultsExecute = mysqli_stmt_execute($prepare);
+        if (!$resultsExecute) {
+            throw new RuntimeException('データベースの処理中にエラーが発生しました。');
+        }
     }
 
     public function getErrors(): array
