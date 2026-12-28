@@ -17,7 +17,7 @@ class addAccountService
     public function addAccount(string $user, string $pass, string $re_pass)
     {
         try {
-            $error = new Errors();
+            $error = new loginErrors();
             $this->errors = $error->addAccountError($user, $pass, $re_pass);
             if (count($this->errors) === 0) {
                 $pass = password_hash($pass, PASSWORD_DEFAULT);

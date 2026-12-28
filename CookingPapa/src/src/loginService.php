@@ -20,7 +20,7 @@ class loginService
             try{
                 $repository = new usersRepository($this->link);
                 $tablePass = $repository->executeLogin($user);
-                $error = new Errors();
+                $error = new loginErrors();
                 $this->error = $error->loginError($pass, $tablePass);
             } catch (RuntimeException $e) {
                 $this->error[] = $e->getMessage();

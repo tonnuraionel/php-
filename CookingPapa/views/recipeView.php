@@ -11,7 +11,7 @@
     <p><?php echo $viewError; ?></p>
   <?php endforeach; ?>
 
-  <form action="/lib/CookingPapa/src/controller/recipeController.php" method="post">
+  <form action="../public/index3.php" method="post">
       <div>
         <label for="name">レシピ名</label>
         <input type="text" id="name" name="recipes[name]" value="<?php echo $viewData['recipe']['name'] ?>">
