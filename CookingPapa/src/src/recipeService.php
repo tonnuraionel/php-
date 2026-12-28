@@ -13,8 +13,7 @@ class recipeService
         $this->link = $connect->connectTable();
     }
 
-    public function executeJudge(string $name, float $calorie, float $protein, float $fat, int $time, string $memo,
-    array $material, array $procedure): void
+    public function executeJudge(string $name, ?float $calorie, ?float $protein, ?float $fat, ?float $time, string $memo, array $material, array $procedure): void
     {
         $errors = new recipeErrors();
         $recipeError = $errors->recipeError($name);
@@ -22,13 +21,19 @@ class recipeService
         $procedureError = $errors->procedureError($procedure);
         $this->errors = array_merge($recipeError, $materialError, $procedureError);
         if (count($this->errors) === 0) {
-            $this->recipeRepository($name, $calorie, $protein, $fat, $time, $memo);
-            $this->materialRepository($material);
-            $this->procedureRepository($procedure);
+            try {
+                $this->link->begin_transaction();
+                $recipeId = $this->recipeRepository($name, $calorie, $protein, $fat, $time, $memo);
+                $this->materialRepository($material, $recipeId);
+                $this->procedureRepository($procedure, $recipeId);
+                $this->link->commit();
+            } catch (Throwable $e) {
+                $this->link->rollback();
+            }
         }
     }
 
-    private function recipeRepository(string $name, float $calorie, float $protein, float $fat, int $time, string $memo): void
+    private function recipeRepository(string $name, float $calorie, float $protein, float $fat, int $time, string $memo): int
     {
         $sql =<<<Hia
         insert into Recipes (
@@ -51,8 +56,9 @@ class recipeService
 Hia;
 
         mysqli_query($this->link, $sql);
+        return mysqli_insert_id($this->link);
     }
-    private function materialRepository(array $material): void
+    private function materialRepository(array $material, int $recipeId): void
     {
         $sql =<<<Hia
         insert into Materials (
@@ -61,14 +67,14 @@ Hia;
             material_name
         ) values (
             2222,
-            2,
+            '{$recipeId}',
             '{$material[0]}'
         )
 Hia;
 
         mysqli_query($this->link, $sql);
     }
-    private function procedureRepository(array $procedure): void
+    private function procedureRepository(array $procedure, int $recipeId): void
     {
         $sql =<<<Hia
         insert into Procedures (
@@ -77,11 +83,16 @@ Hia;
             procedure_recipe
         ) values (
             2222,
-            2,
+            '{$recipeId}',
             '{$procedure[0]}'
         )
 Hia;
 
         mysqli_query($this->link, $sql);
+    }
+
+    public function getErrors(): array
+    {
+        return $this->errors;
     }
 }

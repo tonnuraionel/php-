@@ -5,8 +5,8 @@ class recipeErrors
     public function recipeError(string $name): array
     {
         $recipeError = [];
-        if (!isset($name)) {
-            $recipeError[] = 'メニュー名は必ず入力してください';
+        if (empty($name)) {
+            $recipeError[] = 'メニュー名を入力してください';
         }
 
         return $recipeError;
