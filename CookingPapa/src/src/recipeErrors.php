@@ -14,8 +14,9 @@ class recipeErrors
     public function materialError(array $material): array
     {
         $materialError = [];
-        foreach ($material as $materials) {
-            if ($materials === '') {
+        foreach ($material['name'] as $index => $name) {
+            $quantity = $material['quantity'][$index];
+            if ($name === '' || $quantity === '') {
             $materialError[] = '食材が入っていない項目があります。';
             }
         }

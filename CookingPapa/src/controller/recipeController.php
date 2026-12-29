@@ -5,7 +5,11 @@ class recipeController
 {
     private recipeService $service;
 
-    private array $material = [''];
+    private array $material = [
+        'name'=> [''],
+        'quantity'=> [''],
+    ];
+
     private array $procedure = [''];
 
     private string $name = '';
@@ -29,7 +33,8 @@ class recipeController
             $this->fat = ($_POST['recipes']['fat'] ?? '')?: null;
             $this->time = ($_POST['recipes']['cookingTime'] ?? '')?: null;
             $this->memo = $_POST['recipes']['memo'];
-            $this->material = $_POST['material'];
+            $this->material['name'] = $_POST['material'];
+            $this->material['quantity'] = $_POST['quantity'];
             $this->procedure = $_POST['procedure'];
 
             $this->actionCheck();
@@ -39,9 +44,8 @@ class recipeController
     private function inputCheck(): bool
     {
         return $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['recipes']['name'])
-        && is_string($_POST['recipes']['name']) && is_array($_POST['material']) && is_array($_POST['procedure'])
-        && !empty($_POST['material']) && !empty($_POST['procedure'])
-        ;
+        && is_string($_POST['recipes']['name']) && is_array($_POST['material']) && is_array($_POST['quantity']) && is_array($_POST['procedure'])
+        && !empty($_POST['material']) && !empty($_POST['quantity']) && !empty($_POST['procedure']);
     }
 
     private function actionCheck()
@@ -50,7 +54,8 @@ class recipeController
             $results = $this->service->executeJudge($this->name, $this->calorie, $this->protein, $this->fat, $this->time, $this->memo, $this->material, $this->procedure);
 
             if ($results) {
-                $this->material = [''];
+                $this->material['name'] = [''];
+                $this->material['quantity'] = [''];
                 $this->procedure = [''];
 
                 $this->name = '';
@@ -97,7 +102,8 @@ class recipeController
         $viewData['recipe']['cookingTime'] = $this->time;
         $viewData['recipe']['memo'] = $this->memo;
 
-        $viewData['material'] = $this->material;
+        $viewData['material']['name'] = $this->material['name'];
+        $viewData['material']['quantity'] = $this->material['quantity'];
         $viewData['procedure'] = $this->procedure;
 
         return $viewData;

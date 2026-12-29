@@ -37,13 +37,14 @@
         <textarea id="memo" name="recipes[memo]" rows="10" cols="100"><?php echo $viewData['recipe']['memo'] ?></textarea>
       </div>
 
-  <ol>
-    <?php foreach ($viewData['material'] as $materials): ?>
-      <li>
-        <input type="text" name="material[]" value="<?php echo $materials ?>">
-      </li>
-    <?php endforeach; ?>
-  </ol>
+<ol>
+  <?php foreach ($viewData['material']['name'] as $index => $materials): ?>
+    <li>
+      <input type="text" name="material[]" value="<?php echo $materials ?>">
+      <input type="text" name="quantity[]" value="<?php echo $viewData['material']['quantity'][$index] ?>">
+    </li>
+  <?php endforeach; ?>
+</ol>
   <button type="submit" name="add_material">材料を追加</button>
 
   <ul>

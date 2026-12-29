@@ -74,15 +74,18 @@ Hia;
 
     private function materialRepository(array $material, int $recipeId): void
     {
-        foreach ($material as $index =>$materials) {
+        foreach ($material['name'] as $index =>$name) {
+            $quantity = $material['quantity'][$index];
             $sql =<<<Hia
             insert into Materials (
                 login_id,
                 recipe_id,
                 material_name,
-                material_number
+                material_number,
+                quantity
             ) values (
                 2222,
+                ?,
                 ?,
                 ?,
                 ?
@@ -92,7 +95,7 @@ Hia;
             if (!$prepare) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
-            $resultsParam = mysqli_stmt_bind_param($prepare, 'isi', $recipeId, $materials, $index);
+            $resultsParam = mysqli_stmt_bind_param($prepare, 'isis', $recipeId, $name, $index, $quantity);
             if (!$resultsParam) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
@@ -141,7 +144,8 @@ Hia;
 
     public function addMaterial(array $material): array
     {
-        $material[] = '';
+        $material['name'][] = '';
+        $material['quantity'][] = '';
         return $material;
     }
 
