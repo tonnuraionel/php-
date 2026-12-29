@@ -14,8 +14,10 @@ class recipeErrors
     public function materialError(array $material): array
     {
         $materialError = [];
-        if ($material[0] === '') {
-            $materialError[] = '食材を入れてください';
+        foreach ($material as $materials) {
+            if ($materials === '') {
+            $materialError[] = '食材が入っていない項目があります。';
+            }
         }
 
         return $materialError;
@@ -23,8 +25,10 @@ class recipeErrors
     public function procedureError(array $procedure): array
     {
         $procedureError = [];
-        if ($procedure[0] === '') {
-            $procedureError[] = '手順を入れてください';
+        foreach ($procedure as $procedures) {
+            if ($procedures === '') {
+            $procedureError[] = '手順が入っていない項目があります。';
+            }
         }
 
         return $procedureError;

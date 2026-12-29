@@ -28,6 +28,9 @@ class recipeController
             if (isset($_POST['register'])) {
                 if ($this->inputCheck()) {
                     $this->service->executeJudge($name, $calorie, $protein, $fat, $time, $memo, $this->material, $this->procedure);
+
+                    $this->material = [''];
+                    $this->procedure = [''];
                 }
             } elseif (isset($_POST['add_material'])) {
                 $this->material = $this->addMaterial();
