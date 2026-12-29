@@ -47,17 +47,19 @@ class recipeController
     private function actionCheck()
     {
         if (isset($_POST['register'])) {
-            $this->service->executeJudge($this->name, $this->calorie, $this->protein, $this->fat, $this->time, $this->memo, $this->material, $this->procedure);
+            $results = $this->service->executeJudge($this->name, $this->calorie, $this->protein, $this->fat, $this->time, $this->memo, $this->material, $this->procedure);
 
-            $this->material = [''];
-            $this->procedure = [''];
+            if ($results) {
+                $this->material = [''];
+                $this->procedure = [''];
 
-            $this->name = '';
-            $this->calorie = null;
-            $this->protein = null;
-            $this->fat = null;
-            $this->time = null;
-            $this->memo = '';
+                $this->name = '';
+                $this->calorie = null;
+                $this->protein = null;
+                $this->fat = null;
+                $this->time = null;
+                $this->memo = '';
+            }
 
         } elseif (isset($_POST['add_material'])) {
             $this->material = $this->addMaterial();
