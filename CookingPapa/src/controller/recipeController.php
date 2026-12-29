@@ -5,6 +5,9 @@ class recipeController
 {
     private recipeService $service;
 
+    private array $material = [''];
+    private array $procedure = [''];
+
     public function __construct()
     {
         $this->service = new recipeService;
@@ -12,28 +15,43 @@ class recipeController
 
     public function handleRequest()
     {
-        if ($this->inputCheck()) {
-            // めも：一通りうまくいったら配列で渡すようにする。ブサイク。
-            // $total = ['name' => $_POST['recipes']['name'], 'calorie' => $_POST['recipe']['calories'], 'protein' => $_POST['recipe']['protein'], 'fat' => $_POST['recipe']['fat'], 'time' => $_POST['recipe']['cookingTime'], 'memo' => $_POST['recipe']['memo'], 'material' => $_POST['material'], 'procedure' => $_POST['procedure']];
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = $_POST['recipes']['name'];
             $calorie = ($_POST['recipes']['calories'] ?? '')?: null;
             $protein = ($_POST['recipes']['protein'] ?? '')?: null;
             $fat = ($_POST['recipes']['fat'] ?? '')?: null;
             $time = ($_POST['recipes']['cookingTime'] ?? '')?: null;
             $memo = $_POST['recipes']['memo'];
-            $material = $_POST['material'];
-            $procedure = $_POST['procedure'];
+            $this->material = $_POST['material'];
+            $this->procedure = $_POST['procedure'];
 
-
-            $this->service->executeJudge($name, $calorie, $protein, $fat, $time, $memo, $material, $procedure);
-        } else {
-            return;
+            if (isset($_POST['register'])) {
+                if ($this->inputCheck()) {
+                    $this->service->executeJudge($name, $calorie, $protein, $fat, $time, $memo, $this->material, $this->procedure);
+                }
+            } elseif (isset($_POST['add_material'])) {
+                $this->material = $this->addMaterial();
+            } elseif (isset($_POST['add_procedure'])) {
+                $this->procedure = $this->addProcedure();
+            } else {
+                return;
+            }
         }
+    }
+
+    private function addMaterial(): array
+    {
+        return $this->service->addMaterial($this->material);
+    }
+
+    private function addProcedure(): array
+    {
+        return $this->service->addProcedure($this->procedure);
     }
 
     private function inputCheck(): bool
     {
-        return $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['recipes']['name'])
+        return isset($_POST['recipes']['name'])
         && is_string($_POST['recipes']['name']) && !empty($_POST['material']) && !empty($_POST['procedure'])
         && is_array($_POST['material']) && is_array($_POST['procedure']);
     }
@@ -53,8 +71,8 @@ class recipeController
         $viewData['recipe']['cookingTime'] = '';
         $viewData['recipe']['memo'] = '';
 
-        $viewData['material'] = [''];
-        $viewData['procedure'] = [''];
+        $viewData['material'] = $this->material;
+        $viewData['procedure'] = $this->procedure;
 
         return $viewData;
     }

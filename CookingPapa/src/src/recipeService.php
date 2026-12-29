@@ -131,4 +131,17 @@ Hia;
     {
         return $this->errors;
     }
+
+    public function addMaterial(array $material): array
+    {
+        $material[] = '';
+        return $material;
+    }
+
+    public function addProcedure(array $procedure): array
+    {
+        $procedure[] = '';
+        return $procedure;
+    }
+
 }
