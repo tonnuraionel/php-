@@ -156,11 +156,9 @@ Hia;
         return $procedure;
     }
 
-    // public function deleteMaterial(array $material, array $deleteButton): array
-    // {
-    //     foreach ($deleteButton as $index => $delete) {
-    //         $material['delete'][$index] = true;
-    //     }
-    //     return $material;
-    // }
+    public function deleteMaterial(array $material, int $deleteButton): array
+    {
+        $material['delete'][$deleteButton] = true;
+        return $material;
+    }
 }

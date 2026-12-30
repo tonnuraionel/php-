@@ -36,8 +36,7 @@
         <label for="memo">メモ</label><br>
         <textarea id="memo" name="recipes[memo]" rows="10" cols="100"><?php echo $viewData['recipe']['memo'] ?></textarea>
       </div>
-
-  <p><?php echo $viewData['delete']; ?></p>
+  <?php var_export($viewData['material']); ?>
 <ol>
   <?php foreach ($viewData['material']['name'] as $index => $materials): ?>
     <li>
@@ -46,7 +45,7 @@
       [$index] ?>">
       <input type="hidden" name="delete[]" value=false>
 
-      <button type="submit" name="delete_material" value="<?php $index ?>">削除</button>
+      <button type="submit" name="delete_material" value="<?php echo $index ?>">削除</button>
     </li>
   <?php endforeach; ?>
 </ol>
