@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/connectTable.php';
-require_once __DIR__ . '/Errors.php';
+require_once __DIR__ . '/loginErrors.php';
 require_once __DIR__ . '/UsersRepository.php';
 
 class loginService

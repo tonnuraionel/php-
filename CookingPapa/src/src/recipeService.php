@@ -146,6 +146,7 @@ Hia;
     {
         $material['name'][] = '';
         $material['quantity'][] = '';
+        $material['delete'][] = false;
         return $material;
     }
 
@@ -155,4 +156,9 @@ Hia;
         return $procedure;
     }
 
+    public function deleteMaterial(array $material): array
+    {
+
+        return $material;
+    }
 }

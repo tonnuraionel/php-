@@ -8,6 +8,7 @@ class recipeController
     private array $material = [
         'name'=> [''],
         'quantity'=> [''],
+        'delete'=>[false],
     ];
 
     private array $procedure = [''];
@@ -56,6 +57,7 @@ class recipeController
             if ($results) {
                 $this->material['name'] = [''];
                 $this->material['quantity'] = [''];
+                $this->material['delete'] = [false];
                 $this->procedure = [''];
 
                 $this->name = '';
@@ -72,6 +74,8 @@ class recipeController
         } elseif (isset($_POST['add_procedure'])) {
             $this->procedure = $this->addProcedure();
 
+        } elseif (isset($_POST['delete_material'])) {
+            $this->procedure = $this->deleteMaterial();
         } else {
             return;
         }
@@ -85,6 +89,11 @@ class recipeController
     private function addProcedure(): array
     {
         return $this->service->addProcedure($this->procedure);
+    }
+
+    private function deleteMaterial(): array
+    {
+        return $this->service->deleteMaterial($this->material);
     }
 
     public function viewErrors(): array
@@ -104,6 +113,7 @@ class recipeController
 
         $viewData['material']['name'] = $this->material['name'];
         $viewData['material']['quantity'] = $this->material['quantity'];
+        $viewData['material']['delete'] = $this->material['delete'];
         $viewData['procedure'] = $this->procedure;
 
         return $viewData;
