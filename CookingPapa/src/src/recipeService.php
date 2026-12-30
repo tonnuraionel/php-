@@ -74,8 +74,15 @@ Hia;
 
     private function materialRepository(array $material, int $recipeId): void
     {
-        foreach ($material['name'] as $index =>$name) {
-            $quantity = $material['quantity'][$index];
+        $forInsertMaterial = [];
+        foreach ($material['delete'] as $index => $deletes) {
+            if ($deletes === false) {
+                $forInsertMaterial['name'][] = $material['name'][$index];
+                $forInsertMaterial['quantity'][] = $material['quantity'][$index];
+            }
+        }
+        foreach ($forInsertMaterial['name'] as $index =>$name) {
+            $quantity = $forInsertMaterial['quantity'][$index];
             $sql =<<<Hia
             insert into Materials (
                 login_id,

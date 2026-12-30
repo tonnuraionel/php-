@@ -116,10 +116,20 @@ class recipeController
         $viewData['recipe']['cookingTime'] = $this->time;
         $viewData['recipe']['memo'] = $this->memo;
 
-        $viewData['material']['name'] = $this->material['name'];
-        $viewData['material']['quantity'] = $this->material['quantity'];
-        $viewData['material']['delete'] = $this->material['delete'];
-        $viewData['procedure'] = $this->procedure;
+        foreach ($this->material['delete'] as $index => $deletes) {
+            if ($deletes === false) {
+                $viewData['material']['name'][] = $this->material['name'][$index];
+                $viewData['material']['quantity'][] = $this->material['quantity'][$index];
+                $viewData['material']['delete'][] = $this->material['delete'][$index];
+            }
+        }
+
+        if (!isset($viewData['material']['name'])) {
+            $viewData['material']['name'] = [''];
+            $viewData['material']['quantity'] = [''];
+            $viewData['material']['delete'] = [false];
+        }
+            $viewData['procedure'] = $this->procedure;
 
         return $viewData;
     }

@@ -36,7 +36,7 @@
         <label for="memo">メモ</label><br>
         <textarea id="memo" name="recipes[memo]" rows="10" cols="100"><?php echo $viewData['recipe']['memo'] ?></textarea>
       </div>
-  <?php var_export($viewData['material']); ?>
+
 <ol>
   <?php foreach ($viewData['material']['name'] as $index => $materials): ?>
     <li>
