@@ -37,14 +37,16 @@
         <textarea id="memo" name="recipes[memo]" rows="10" cols="100"><?php echo $viewData['recipe']['memo'] ?></textarea>
       </div>
 
-  <?php var_export($viewData['material']); ?>
+  <p><?php echo $viewData['delete']; ?></p>
 <ol>
   <?php foreach ($viewData['material']['name'] as $index => $materials): ?>
     <li>
       <input type="text" name="material[]" value="<?php echo $materials ?>">
       <input type="text" name="quantity[]" value="<?php echo $viewData['material']['quantity']
       [$index] ?>">
-      <button type="submit" name="delete_material[]">削除</button>
+      <input type="hidden" name="delete[]" value=false>
+
+      <button type="submit" name="delete_material" value="<?php $index ?>">削除</button>
     </li>
   <?php endforeach; ?>
 </ol>

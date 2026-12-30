@@ -36,6 +36,7 @@ class recipeController
             $this->memo = $_POST['recipes']['memo'];
             $this->material['name'] = $_POST['material'];
             $this->material['quantity'] = $_POST['quantity'];
+            $this->material['delete'] = $_POST['delete'];
             $this->procedure = $_POST['procedure'];
 
             $this->actionCheck();
@@ -74,8 +75,8 @@ class recipeController
         } elseif (isset($_POST['add_procedure'])) {
             $this->procedure = $this->addProcedure();
 
-        } elseif (isset($_POST['delete_material'])) {
-            $this->procedure = $this->deleteMaterial();
+        // } elseif (isset($_POST['delete_material'])) {
+        //     $this->procedure = $this->deleteMaterial();
         } else {
             return;
         }
@@ -91,10 +92,10 @@ class recipeController
         return $this->service->addProcedure($this->procedure);
     }
 
-    private function deleteMaterial(): array
-    {
-        return $this->service->deleteMaterial($this->material);
-    }
+    // private function deleteMaterial(): array
+    // {
+    //     return $this->service->deleteMaterial($this->material, $_POST['delete_material']);
+    // }
 
     public function viewErrors(): array
     {
@@ -116,6 +117,7 @@ class recipeController
         $viewData['material']['delete'] = $this->material['delete'];
         $viewData['procedure'] = $this->procedure;
 
+        $viewData['delete'] = $_POST['delete_material'];
         return $viewData;
     }
 }
