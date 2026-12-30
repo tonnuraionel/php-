@@ -43,7 +43,8 @@
       <input type="text" name="material[]" value="<?php echo $materials ?>">
       <input type="text" name="quantity[]" value="<?php echo $viewData['material']['quantity']
       [$index] ?>">
-      <input type="hidden" name="delete[]" value=false>
+      <input type="hidden" name="delete[]" value="<?php echo $viewData['material']['delete']
+      [$index] ?>">
 
       <button type="submit" name="delete_material" value="<?php echo $index ?>">削除</button>
     </li>

@@ -37,6 +37,10 @@ class recipeController
             $this->material['name'] = $_POST['material'];
             $this->material['quantity'] = $_POST['quantity'];
             $this->material['delete'] = $_POST['delete'];
+            foreach ($this->material['delete'] as $index => $delete) {
+                $this->material['delete'][$index] = filter_var($delete, FILTER_VALIDATE_BOOLEAN);
+            }
+
             $this->procedure = $_POST['procedure'];
 
             $this->actionCheck();
@@ -76,7 +80,7 @@ class recipeController
             $this->procedure = $this->addProcedure();
 
         } elseif (isset($_POST['delete_material'])) {
-            $this->procedure = $this->deleteMaterial();
+            $this->material = $this->deleteMaterial();
         } else {
             return;
         }
