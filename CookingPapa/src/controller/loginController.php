@@ -3,6 +3,8 @@ require_once __DIR__ . '/../src/loginService.php';
 
 class loginController
 {
+    private const USER_ID_SESSION = 'user_id';
+
     private loginService $loginService;
     private bool $loginServiceExecute = false;
 
@@ -19,6 +21,7 @@ class loginController
 
             $this->loginService->executeJudge($user, $pass);
             $this->loginServiceExecute = true;
+            $_SESSION[self::USER_ID_SESSION] = $user;
         } else {
             return;
         }

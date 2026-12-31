@@ -7,6 +7,8 @@
   <title>RECIPE</title>
 </head>
 <body>
+  <?php echo $_SESSION['user_id']; ?>
+
   <?php foreach ($viewsErrors as $viewError) : ?>
     <p><?php echo $viewError; ?></p>
   <?php endforeach; ?>

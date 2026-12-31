@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../src/controller/loginController.php';
 
+session_start();
+
 $login = new loginController();
 // MODEL送信用
 $login->handleRequest();
