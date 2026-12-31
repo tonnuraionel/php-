@@ -122,7 +122,7 @@ Hia;
             }
         }
 
-        foreach ($forInsertProcedure as $index => $procedures) {
+        foreach ($forInsertProcedure['recipe'] as $index => $procedures) {
             $sql =<<<Hia
             insert into Procedures (
                 login_id,
