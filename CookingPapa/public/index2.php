@@ -8,7 +8,7 @@ $login->handleRequest();
 $viewsError = $login->viewErrors();
 
 if (count($viewsError) === 0 && $login->getLoginExecute()) {
-    header('Location: /lib/CookingPapa/views/Main.php');
+    header('Location: /lib/CookingPapa/public/index3.php');
     exit;
 } else {
     include __DIR__ . '/../views/loginView.php';

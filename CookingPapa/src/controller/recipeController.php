@@ -56,9 +56,21 @@ class recipeController
 
     private function inputCheck(): bool
     {
-        return $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['recipes']['name'])
-        && is_string($_POST['recipes']['name']) && is_array($_POST['material']) && is_array($_POST['quantity']) && is_array($_POST['procedure'])
-        && !empty($_POST['material']) && !empty($_POST['quantity']) && !empty($_POST['procedure']);
+        return $_SERVER['REQUEST_METHOD'] === 'POST'
+        && isset($_POST['recipes'])
+        && isset($_POST['recipes']['name'])
+        && is_string($_POST['recipes']['name'])
+        && is_array($_POST['material'])
+        && is_array($_POST['quantity'])
+        && is_array($_POST['delete'])
+        && count($_POST['material']) === count($_POST['quantity'])
+        && count($_POST['material']) === count($_POST['delete'])
+        && is_array($_POST['procedure'])
+        && is_array($_POST['procedureDelete'])
+        && count($_POST['procedure']) === count($_POST['procedureDelete'])
+        && !empty($_POST['material'])
+        && !empty($_POST['quantity'])
+        && !empty($_POST['procedure']);
     }
 
     private function actionCheck()

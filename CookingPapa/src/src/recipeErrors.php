@@ -45,7 +45,7 @@ class recipeErrors
 
         foreach ($forErrorProcedure['recipe'] as $procedures) {
             if ($procedures === '') {
-            $procedureError[] = '手順が入っていない項目があります。';
+            $procedureError[] = '手順が入っていない項目があります';
             }
         }
 
