@@ -48,7 +48,7 @@ class recipeService
             cooking_time,
             memo
         ) values (
-            2222,
+            ?,
             ?,
             ?,
             ?,
@@ -61,7 +61,7 @@ Hia;
         if (!$prepare) {
             throw new RuntimeException('データベースの処理中にエラーが発生しました。');
         }
-        $resultsParam = mysqli_stmt_bind_param($prepare, 'sdddis', $name, $calorie, $protein, $fat, $time, $memo);
+        $resultsParam = mysqli_stmt_bind_param($prepare, 'ssdddis', $_SESSION['user_id'], $name, $calorie, $protein, $fat, $time, $memo);
         if (!$resultsParam) {
             throw new RuntimeException('データベースの処理中にエラーが発生しました。');
         }
@@ -91,7 +91,7 @@ Hia;
                 material_number,
                 quantity
             ) values (
-                2222,
+                ?,
                 ?,
                 ?,
                 ?,
@@ -102,7 +102,8 @@ Hia;
             if (!$prepare) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
-            $resultsParam = mysqli_stmt_bind_param($prepare, 'isis', $recipeId, $name, $index, $quantity);
+            $resultsParam = mysqli_stmt_bind_param($prepare, 'sisis',
+            $_SESSION['user_id'], $recipeId, $name, $index, $quantity);
             if (!$resultsParam) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
@@ -130,7 +131,7 @@ Hia;
                 step_number,
                 procedure_recipe
             ) values (
-                2222,
+                ?,
                 ?,
                 ?,
                 ?
@@ -140,7 +141,8 @@ Hia;
             if (!$prepare) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
-            $resultsParam = mysqli_stmt_bind_param($prepare, 'iis', $recipeId, $index,$procedures);
+            $resultsParam = mysqli_stmt_bind_param($prepare, 'siis',
+            $_SESSION['user_id'], $recipeId, $index,$procedures);
             if (!$resultsParam) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
