@@ -19,8 +19,8 @@ class Game
     public function __construct(private int $playNumber)
     {
         $this->playNumberJudge($playNumber);
-        $this->player[] = new HumanPlayer('竹内', new Hand());
-        $this->player[] = new Dealer('金沢', new Hand());
+        $this->player[] = new HumanPlayer('金沢海斗', new Hand());
+        $this->player[] = new Dealer('金沢遥斗', new Hand());
 
         for ($i=1;$i<$playNumber-1;$i++) {
             $this->player[] = new CpuPlayer('CPU'. $i, new Hand());
