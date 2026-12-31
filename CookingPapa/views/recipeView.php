@@ -53,9 +53,13 @@
   <button type="submit" name="add_material">材料を追加</button>
 
   <ul>
-    <?php foreach ($viewData['procedure'] as $procedures): ?>
+    <?php foreach ($viewData['procedure']['recipe'] as $index => $procedures): ?>
       <li>
         <input type="text" name="procedure[]" value="<?php echo $procedures ?>">
+        <input type="hidden" name="procedureDelete[]" value="<?php echo $viewData['procedure']['delete']
+      [$index] ?>">
+
+        <button type="submit" name="delete_procedure" value="<?php echo $index ?>">削除</button>
       </li>
     <?php endforeach; ?>
   </ul>

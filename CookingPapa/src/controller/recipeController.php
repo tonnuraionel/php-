@@ -11,7 +11,10 @@ class recipeController
         'delete'=>[false],
     ];
 
-    private array $procedure = [''];
+    private array $procedure = [
+        'recipe' => [''],
+        'delete' => [false],
+    ];
 
     private string $name = '';
     private ?float $calorie = null;
@@ -41,7 +44,11 @@ class recipeController
                 $this->material['delete'][$index] = filter_var($delete, FILTER_VALIDATE_BOOLEAN);
             }
 
-            $this->procedure = $_POST['procedure'];
+            $this->procedure['recipe'] = $_POST['procedure'];
+            $this->procedure['delete'] = $_POST['procedureDelete'];
+            foreach ($this->procedure['delete'] as $index => $delete) {
+                $this->procedure['delete'][$index] = filter_var($delete, FILTER_VALIDATE_BOOLEAN);
+            }
 
             $this->actionCheck();
         }
@@ -63,7 +70,8 @@ class recipeController
                 $this->material['name'] = [''];
                 $this->material['quantity'] = [''];
                 $this->material['delete'] = [false];
-                $this->procedure = [''];
+                $this->procedure['recipe'] = [''];
+                $this->procedure['delete'] = [false];
 
                 $this->name = '';
                 $this->calorie = null;
@@ -81,6 +89,10 @@ class recipeController
 
         } elseif (isset($_POST['delete_material'])) {
             $this->material = $this->deleteMaterial();
+
+        } elseif (isset($_POST['delete_procedure'])) {
+            $this->procedure = $this->deleteProcedure();
+
         } else {
             return;
         }
@@ -99,6 +111,11 @@ class recipeController
     private function deleteMaterial(): array
     {
         return $this->service->deleteMaterial($this->material, $_POST['delete_material']);
+    }
+
+    private function deleteProcedure(): array
+    {
+        return $this->service->deleteProcedure($this->procedure, $_POST['delete_procedure']);
     }
 
     public function viewErrors(): array
@@ -123,13 +140,22 @@ class recipeController
                 $viewData['material']['delete'][] = $this->material['delete'][$index];
             }
         }
-
         if (!isset($viewData['material']['name'])) {
             $viewData['material']['name'] = [''];
             $viewData['material']['quantity'] = [''];
             $viewData['material']['delete'] = [false];
         }
-            $viewData['procedure'] = $this->procedure;
+
+        foreach ($this->procedure['delete'] as $index => $deletes) {
+            if ($deletes === false) {
+                $viewData['procedure']['recipe'][] = $this->procedure['recipe'][$index];
+                $viewData['procedure']['delete'][] = $this->procedure['delete'][$index];
+            }
+        }
+        if (!isset($viewData['procedure']['recipe'])) {
+            $viewData['procedure']['recipe'] = [''];
+            $viewData['procedure']['delete'] = [false];
+        }
 
         return $viewData;
     }

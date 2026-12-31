@@ -115,7 +115,14 @@ Hia;
 
     private function procedureRepository(array $procedure, int $recipeId): void
     {
-        foreach ($procedure as $index =>$procedures) {
+        $forInsertProcedure = [];
+        foreach ($procedure['delete'] as $index => $deletes) {
+            if ($deletes === false) {
+                $forInsertProcedure['recipe'][] = $procedure['recipe'][$index];
+            }
+        }
+
+        foreach ($forInsertProcedure as $index => $procedures) {
             $sql =<<<Hia
             insert into Procedures (
                 login_id,
@@ -133,7 +140,7 @@ Hia;
             if (!$prepare) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
-            $resultsParam = mysqli_stmt_bind_param($prepare, 'iis', $recipeId, $index ,$procedures);
+            $resultsParam = mysqli_stmt_bind_param($prepare, 'iis', $recipeId, $index,$procedures);
             if (!$resultsParam) {
                 throw new RuntimeException('データベースの処理中にエラーが発生しました。');
             }
@@ -159,7 +166,8 @@ Hia;
 
     public function addProcedure(array $procedure): array
     {
-        $procedure[] = '';
+        $procedure['recipe'][] = '';
+        $procedure['delete'][] = false;
         return $procedure;
     }
 
@@ -167,5 +175,11 @@ Hia;
     {
         $material['delete'][$deleteButton] = true;
         return $material;
+    }
+
+    public function deleteProcedure(array $procedure, int $deleteButton): array
+    {
+        $procedure['delete'][$deleteButton] = true;
+        return $procedure;
     }
 }

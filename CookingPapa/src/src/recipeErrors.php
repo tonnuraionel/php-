@@ -14,8 +14,17 @@ class recipeErrors
     public function materialError(array $material): array
     {
         $materialError = [];
-        foreach ($material['name'] as $index => $name) {
-            $quantity = $material['quantity'][$index];
+
+        $forErrorMaterial = [];
+        foreach ($material['delete'] as $index => $materials) {
+            if ($materials === false) {
+                $forErrorMaterial['name'][] = $material['name'][$index];
+                $forErrorMaterial['quantity'][] = $material['quantity'][$index];
+            }
+        }
+
+        foreach ($forErrorMaterial['name'] as $index => $name) {
+            $quantity = $forErrorMaterial['quantity'][$index];
             if ($name === '' || $quantity === '') {
             $materialError[] = '食材が入っていない項目があります。';
             }
@@ -26,7 +35,15 @@ class recipeErrors
     public function procedureError(array $procedure): array
     {
         $procedureError = [];
-        foreach ($procedure as $procedures) {
+
+        $forErrorProcedure = [];
+        foreach ($procedure['delete'] as $index => $procedures) {
+            if ($procedures === false) {
+                $forErrorProcedure['recipe'][] = $procedure['recipe'][$index];
+            }
+        }
+
+        foreach ($procedure['recipe'] as $procedures) {
             if ($procedures === '') {
             $procedureError[] = '手順が入っていない項目があります。';
             }
